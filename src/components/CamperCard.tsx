@@ -8,11 +8,13 @@ export default function CamperCard({ camper }: { camper: CamperListItem }) {
   const image = coverUrl(camper.coverImage);
   return (
     <li className="card">
-      {image ? (
-        <img className="card__image" src={image} alt={camper.name} width={220} height={240} />
-      ) : (
-        <div className="card__image" />
-      )}
+      <div className="card__media">
+        {image ? (
+          <img className="card__image" src={image} alt={camper.name} width={220} height={240} />
+        ) : (
+          <div className="card__image" />
+        )}
+      </div>
       <div className="card__body">
         <div className="card__top">
           <h2 className="card__title">{camper.name}</h2>

@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
+import { FiArrowLeft } from 'react-icons/fi';
 import { BsMap } from 'react-icons/bs';
 import { FaStar } from 'react-icons/fa';
 import { fetchCamper, fetchReviews } from '@/lib/api';
@@ -38,16 +40,26 @@ export default function CamperDetails({ camperId }: { camperId: string }) {
 
   return (
     <article className="container details">
+      <Link href="/catalog" className="back">
+        <FiArrowLeft /> Back
+      </Link>
       <div className="details__top">
         <Gallery images={gallery} alt={camper.name} />
         <div className="details__info">
           <section className="panel">
             <h1 className="panel__title">{camper.name}</h1>
             <p className="meta">
-              <span>
+              <button
+                type="button"
+                className="meta__rating"
+                title="Go to reviews"
+                onClick={() =>
+                  document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+              >
                 <FaStar className="star star--on" />
                 {camper.rating}({camper.totalReviews ?? reviews.length} Reviews)
-              </span>
+              </button>
               <span>
                 <BsMap />
                 {camper.location}
@@ -73,7 +85,7 @@ export default function CamperDetails({ camperId }: { camperId: string }) {
       </div>
 
       <div className="details__bottom">
-        <section>
+        <section id="reviews" className="reviews-section">
           <h2 className="section-title">Reviews</h2>
           <ul className="reviews">
             {reviews.map((r, i) => (
