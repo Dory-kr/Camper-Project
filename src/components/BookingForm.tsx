@@ -29,10 +29,10 @@ function normalizeEmail(value: string): string {
 function validate(v: BookingData): Errors {
   const errors: Errors = {};
   if (v.name.length < 2 || !NAME_REGEX.test(v.name)) {
-    errors.name = 'Use letters only (Latin or Cyrillic), e.g. John or Іван.';
+    errors.name = 'Please enter your name in the format John or Іван.';
   }
   if (!EMAIL_REGEX.test(v.email)) {
-    errors.email = 'Enter your email in the format example@gmail.com.';
+    errors.email = 'Please enter your email in the format example@gmail.com.';
   }
   return errors;
 }
