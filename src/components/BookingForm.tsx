@@ -29,15 +29,17 @@ function normalizeEmail(value: string): string {
 function validate(v: BookingData): Errors {
   const errors: Errors = {};
   if (v.name.length < 2 || !NAME_REGEX.test(v.name)) {
-    errors.name = 'Please enter your name in the format John or Іван.';
+    errors.name = 'Please enter your name.';
   }
   if (!EMAIL_REGEX.test(v.email)) {
-    errors.email = 'Please enter your email in the format example@gmail.com.';
+    errors.email = 'Please enter your email.';
   }
   return errors;
 }
 
 function Field({
+  name,
+  autoComplete,
   label,
   type,
   value,
@@ -46,6 +48,8 @@ function Field({
   onChange,
   onBlur,
 }: {
+  name: string;
+  autoComplete: string;
   label: string;
   type: string;
   value: string;
@@ -61,6 +65,10 @@ function Field({
       <div className={error ? 'field__box field__box--error' : 'field__box'}>
         {error && <span className="field__label">{label}</span>}
         <input
+          id={`booking-${name}`}
+          name={name}
+          autoComplete={autoComplete}
+          aria-label={label}
           type={type}
           placeholder={label}
           value={value}
@@ -126,20 +134,24 @@ export default function BookingForm({ camperId }: { camperId: string }) {
       <h2 className="booking__title">Book your campervan now</h2>
       <p className="booking__text">Stay connected! We are always ready to help you.</p>
       <Field
+        name="name"
+        autoComplete="name"
         label="Name*"
         type="text"
         value={form.name}
         error={errors.name}
-        hint="John or Іван"
+        hint="Latin or Cyrillic letters, e.g. John or Іван"
         onChange={update('name')}
         onBlur={normalizeOnBlur('name')}
       />
       <Field
+        name="email"
+        autoComplete="email"
         label="Email*"
         type="email"
         value={form.email}
         error={errors.email}
-        hint="example@gmail.com"
+        hint="Format: example@gmail.com"
         onChange={update('email')}
         onBlur={normalizeOnBlur('email')}
       />

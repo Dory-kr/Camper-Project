@@ -70,6 +70,9 @@ export default function FiltersPanel({
         <span className="location__field">
           <BsMap />
           <input
+            id="location"
+            name="location"
+            autoComplete="address-level2"
             type="text"
             placeholder="City"
             value={value.location}
