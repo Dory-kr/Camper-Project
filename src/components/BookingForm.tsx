@@ -10,10 +10,30 @@ import type { BookingData } from '@/lib/types';
 const EMPTY: BookingData = { name: '', email: '' };
 type Errors = Partial<Record<keyof BookingData, string>>;
 
+const NAME_REGEX =
+  /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ]+(?:[ '’-][A-Za-zА-Яа-яЁёІіЇїЄєҐґ]+)*$/;
+const EMAIL_REGEX = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/;
+
+function normalizeName(value: string): string {
+  return value
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .replace(/(^|[\s'’-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
+}
+
+function normalizeEmail(value: string): string {
+  return value.trim().toLowerCase();
+}
+
 function validate(v: BookingData): Errors {
   const errors: Errors = {};
-  if (!/^[\p{L}][\p{L}\s'’-]{1,}$/u.test(v.name.trim())) errors.name = 'Please enter your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) errors.email = 'Please enter your email.';
+  if (v.name.length < 2 || !NAME_REGEX.test(v.name)) {
+    errors.name = 'Use letters only (Latin or Cyrillic), e.g. John or Іван.';
+  }
+  if (!EMAIL_REGEX.test(v.email)) {
+    errors.email = 'Enter your email in the format example@gmail.com.';
+  }
   return errors;
 }
 
@@ -22,14 +42,20 @@ function Field({
   type,
   value,
   error,
+  hint,
   onChange,
+  onBlur,
 }: {
   label: string;
   type: string;
   value: string;
   error?: string;
+  hint: string;
   onChange: (v: string) => void;
+  onBlur: () => void;
 }) {
+  const [focused, setFocused] = useState(false);
+
   return (
     <div className="field">
       <div className={error ? 'field__box field__box--error' : 'field__box'}>
@@ -39,11 +65,20 @@ function Field({
           placeholder={label}
           value={value}
           aria-invalid={Boolean(error)}
+          onFocus={() => setFocused(true)}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={() => {
+            setFocused(false);
+            onBlur();
+          }}
         />
         {error && <FiAlertCircle className="field__icon" />}
       </div>
-      {error && <p className="field__error">{error}</p>}
+      {error ? (
+        <p className="field__error">{error}</p>
+      ) : (
+        focused && <p className="field__hint">{hint}</p>
+      )}
     </div>
   );
 }
@@ -66,21 +101,48 @@ export default function BookingForm({ camperId }: { camperId: string }) {
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
+  const normalizeOnBlur = (key: keyof BookingData) => () =>
+    setForm((f) => ({
+      ...f,
+      [key]: key === 'name' ? normalizeName(f.name) : normalizeEmail(f.email),
+    }));
+
   return (
     <form
       className="booking"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        const found = validate(form);
+        const data: BookingData = {
+          name: normalizeName(form.name),
+          email: normalizeEmail(form.email),
+        };
+        setForm(data);
+        const found = validate(data);
         setErrors(found);
-        if (Object.keys(found).length === 0) mutation.mutate(form);
+        if (Object.keys(found).length === 0) mutation.mutate(data);
       }}
     >
       <h2 className="booking__title">Book your campervan now</h2>
       <p className="booking__text">Stay connected! We are always ready to help you.</p>
-      <Field label="Name*" type="text" value={form.name} error={errors.name} onChange={update('name')} />
-      <Field label="Email*" type="email" value={form.email} error={errors.email} onChange={update('email')} />
+      <Field
+        label="Name*"
+        type="text"
+        value={form.name}
+        error={errors.name}
+        hint="John or Іван"
+        onChange={update('name')}
+        onBlur={normalizeOnBlur('name')}
+      />
+      <Field
+        label="Email*"
+        type="email"
+        value={form.email}
+        error={errors.email}
+        hint="example@gmail.com"
+        onChange={update('email')}
+        onBlur={normalizeOnBlur('email')}
+      />
       <button type="submit" className="btn btn--primary btn--block" disabled={mutation.isPending}>
         {mutation.isPending ? 'Sending…' : 'Send'}
       </button>

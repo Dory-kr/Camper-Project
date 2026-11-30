@@ -154,3 +154,5 @@ button, input { font: inherit; color: inherit; }
   .booking { padding: 24px; }
   .hero__title { font-size: 36px; }
 }
+
+.field__hint { margin-top: 4px; font-size: 14px; color: var(--gray); }
