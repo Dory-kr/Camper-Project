@@ -140,7 +140,7 @@ export default function BookingForm({ camperId }: { camperId: string }) {
         type="text"
         value={form.name}
         error={errors.name}
-        hint="Latin or Cyrillic letters, e.g. John or Іван"
+        hint="John or Іван"
         onChange={update('name')}
         onBlur={normalizeOnBlur('name')}
       />
@@ -151,7 +151,7 @@ export default function BookingForm({ camperId }: { camperId: string }) {
         type="email"
         value={form.email}
         error={errors.email}
-        hint="Format: example@gmail.com"
+        hint="Example@gmail.com"
         onChange={update('email')}
         onBlur={normalizeOnBlur('email')}
       />
