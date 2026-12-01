@@ -46,7 +46,7 @@ Frontend взаємодіє з backend через REST API, забезпечую
 
 ## Демо
 
-Frontend розгорнутий на платформі Vercel: **додайте посилання на задеплоєну версію**.
+Frontend розгорнутий на платформі Vercel: **camper-project.vercel.app**.
 
 ## Як запустити проєкт локально
 
@@ -62,23 +62,23 @@ Frontend розгорнутий на платформі Vercel: **додайте
 
 1. Клонуйте репозиторій:
 
-   git clone https://github.com/Dory-kr/Camper-Project.git
+   **git clone https://github.com/Dory-kr/Camper-Project.git**
 
 2. Перейдіть до директорії проєкту:
 
-   cd Camper-Project
+   **cd Camper-Project**
 
 3. Встановіть залежності:
 
-   npm install
+   **npm install**
 
 4. За потреби створіть файл `.env` за зразком `.env.example` і вкажіть адресу backend API (за замовчуванням використовується `https://campers-api.goit.study`):
 
-   NEXT_PUBLIC_API_URL=https://campers-api.goit.study
+   **NEXT_PUBLIC_API_URL=https://campers-api.goit.study**
 
 5. Запустіть сервер розробки:
 
-   npm run dev
+   **npm run dev**
 
 6. Відкрийте застосунок у браузері: [http://localhost:3000](http://localhost:3000)
 
@@ -104,20 +104,48 @@ Frontend розгортається за допомогою Vercel:
 Vercel автоматично створюватиме нове розгортання після оновлення підключеної гілки GitHub.
 
 ## Структура проєкту
-
+```text
 Camper-Project/
-├── public/               # Статичні ресурси (фон банера)
+├── public/
+│   └── hero.jpg                  # Фон банера
 ├── src/
-│   ├── app/              # Сторінки та маршрути Next.js (/, /catalog, /catalog/[camperId])
-│   ├── components/       # Компоненти інтерфейсу
-│   └── lib/              # API-запити, типи та допоміжні функції
-├── next.config.ts        # Конфігурація Next.js
-├── package.json          # Залежності та команди
-└── tsconfig.json         # Конфігурація TypeScript
+│   ├── app/
+│   │   ├── catalog/
+│   │   │   ├── [camperId]/
+│   │   │   │   └── page.tsx      # Сторінка деталей кемпера
+│   │   │   └── page.tsx          # Сторінка каталогу
+│   │   ├── globals.css           # Глобальні стилі
+│   │   ├── layout.tsx            # Кореневий макет і шрифт
+│   │   ├── page.tsx              # Головна сторінка
+│   │   └── providers.tsx         # Провайдери (React Query, сповіщення)
+│   ├── components/
+│   │   ├── BookingForm.tsx       # Форма бронювання
+│   │   ├── CamperCard.tsx        # Картка кемпера
+│   │   ├── CamperDetails.tsx     # Деталі кемпера
+│   │   ├── CatalogView.tsx       # Каталог: фільтри та пагінація
+│   │   ├── EmptyState.tsx        # Екран «кемперів не знайдено»
+│   │   ├── Features.tsx          # Бейджі характеристик
+│   │   ├── FiltersPanel.tsx      # Панель фільтрів
+│   │   ├── Gallery.tsx           # Галерея зображень (Swiper)
+│   │   ├── Header.tsx            # Шапка з навігацією
+│   │   ├── Loader.tsx            # Індикатор завантаження
+│   │   └── Rating.tsx            # Зірки рейтингу
+│   └── lib/
+│       ├── api.ts                # Запити до API
+│       ├── labels.ts             # Підписи та допоміжні функції
+│       └── types.ts              # TypeScript типи
+├── .env.example
+├── .gitignore
+├── next.config.ts                # Конфігурація Next.js
+├── package.json                  # Залежності та команди
+├── README.md
+└── tsconfig.json                 # Конфігурація TypeScript
+```
 
 ## Автор
 
-**Додайте своє ім'я та посилання** (GitHub, LinkedIn).
+**[GitHub](https://github.com/Dory-kr/) 
+[LinkedIn](https://www.linkedin.com/in/daria-pozniakova-22b432435/)**
 
 ## Ліцензія
 
@@ -167,7 +195,7 @@ Project goal: to create a convenient interface for searching and booking campers
 
 ## Live Demo
 
-The frontend is deployed on Vercel: **add the link to the deployed version**.
+The frontend is deployed on Vercel: **camper-project.vercel.app**.
 
 ## Getting Started
 
@@ -183,23 +211,23 @@ Make sure you have installed:
 
 1. Clone the repository:
 
-   git clone https://github.com/Dory-kr/Camper-Project.git
+   **git clone https://github.com/Dory-kr/Camper-Project.git**
 
 2. Navigate to the project directory:
 
-   cd Camper-Project
+   **cd Camper-Project**
 
 3. Install dependencies:
-   npm install
+   **npm install**
 
 4. If required, create a `.env` file based on `.env.example` and set the backend API URL (`https://campers-api.goit.study` is used by default):
 
-  NEXT_PUBLIC_API_URL=https://campers-api.goit.study
+  **NEXT_PUBLIC_API_URL=https://campers-api.goit.study**
  
 
 5. Start the development server:
 
-npm run dev
+  **npm run dev**
 
 6. Open the application in your browser: [http://localhost:3000](http://localhost:3000)
 
@@ -226,23 +254,49 @@ Vercel automatically creates a new deployment whenever the connected GitHub bran
 
 ## Project Structure
 
+```text
 Camper-Project/
-├── public/               # Static assets (hero background)
+├── public/
+│   └── hero.jpg                  # Hero background
 ├── src/
-│   ├── app/              # Next.js pages and routes (/, /catalog, /catalog/[camperId])
-│   ├── components/       # UI components
-│   └── lib/              # API requests, types and helper functions
-├── next.config.ts        # Next.js configuration
-├── package.json          # Dependencies and scripts
-└── tsconfig.json         # TypeScript configuration
+│   ├── app/
+│   │   ├── catalog/
+│   │   │   ├── [camperId]/
+│   │   │   │   └── page.tsx      # Camper details page
+│   │   │   └── page.tsx          # Catalog page
+│   │   ├── globals.css           # Global styles
+│   │   ├── layout.tsx            # Root layout and font
+│   │   ├── page.tsx              # Home page
+│   │   └── providers.tsx         # Providers
+│   ├── components/
+│   │   ├── BookingForm.tsx       # Booking form
+│   │   ├── CamperCard.tsx        # Camper card
+│   │   ├── CamperDetails.tsx     # Camper details
+│   │   ├── CatalogView.tsx       # Catalog
+│   │   ├── EmptyState.tsx        # "No campers found"
+│   │   ├── Features.tsx          # Feature badges
+│   │   ├── FiltersPanel.tsx      # Filters panel
+│   │   ├── Gallery.tsx           # Image gallery
+│   │   ├── Header.tsx            # Header
+│   │   ├── Loader.tsx            # Loader
+│   │   └── Rating.tsx            # Rating stars
+│   └── lib/
+│       ├── api.ts                # API requests
+│       ├── labels.ts             # Helper functions
+│       └── types.ts              # TypeScript types
+├── .env.example
+├── .gitignore
+├── next.config.ts
+├── package.json
+├── README.md
+└── tsconfig.json
 ```
+
 
 ## Author
 
 **[GitHub](https://github.com/Dory-kr/)
-[LinkedIn] (https://www.linkedin.com/in/daria-pozniakova-22b432435/)
-
-** (GitHub, LinkedIn).
+[LinkedIn](https://www.linkedin.com/in/daria-pozniakova-22b432435/)**
 
 ## License
 
